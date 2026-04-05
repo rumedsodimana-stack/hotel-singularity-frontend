@@ -1,8 +1,27 @@
 {
   "canisters": {
-    "hotel-frontend-backend": {
-      "main": "src/hotel-frontend-backend/main.mo",
-      "type": "motoko"
+    "hotel_singularity_frontend": {
+      "type": "assets",
+      "source": ["dist"],
+      "gzip": true,
+      "build": [
+        "npm run build"
+      ],
+      "headers": [
+        {
+          "source": "**/*",
+          "headers": {
+            "Cache-Control": "public, max-age=31536000",
+            "X-Frame-Options": "DENY",
+            "X-Content-Type-Options": "nosniff"
+          }
+        }
+      ]
+    },
+    "hotel_ai_backend": {
+      "main": "src/backend/main.mo",
+      "type": "motoko",
+      "gzip": true
     }
   },
   "defaults": {
