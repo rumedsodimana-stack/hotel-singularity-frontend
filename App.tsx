@@ -42,14 +42,14 @@ const App: React.FC = () => {
         
         <div className="z-10 text-center space-y-8 p-8 backdrop-blur-sm">
           <div className="flex flex-col items-center space-y-4">
-            <div className="p-4 bg-zinc-900 border border-zinc-800 rounded-2xl shadow-2xl shadow-violet-900/20">
-              <Command className="w-12 h-12 text-violet-500" />
+            <div className="p-4 bg-zinc-900 border border-zinc-800 rounded-2xl shadow-2xl shadow-teal-900/20">
+              <Command className="w-12 h-12 text-teal-400" />
             </div>
             <div>
-              <h1 className="text-5xl md:text-7xl font-light text-transparent bg-clip-text bg-gradient-to-r from-zinc-100 to-zinc-500 tracking-tighter">
-                SINGULARITY
+              <h1 className="text-5xl md:text-7xl font-light text-transparent bg-clip-text bg-gradient-to-r from-teal-300 to-zinc-400 tracking-tighter">
+                TRAVELBOOK
               </h1>
-              <p className="text-violet-400 text-xs tracking-[0.6em] uppercase font-medium mt-2">Operating System v2.0</p>
+              <p className="text-teal-500 text-xs tracking-[0.6em] uppercase font-medium mt-2">Hotel OS — Partner Edition</p>
             </div>
           </div>
 
@@ -76,7 +76,11 @@ const App: React.FC = () => {
               </button>
             </div>
             
-            <div className="mt-8 flex items-center justify-center gap-2 text-[10px] text-zinc-600">
+            <div className="mt-6 flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-teal-500/5 border border-teal-500/20">
+              <span className="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+              <span className="text-[10px] text-teal-400 font-semibold tracking-widest uppercase">TravelBook Partner</span>
+            </div>
+            <div className="mt-3 flex items-center justify-center gap-2 text-[10px] text-zinc-600">
               <ShieldCheck className="w-3 h-3" />
               Secured by Internet Computer Protocol
             </div>

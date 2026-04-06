@@ -2,7 +2,8 @@
 import React, { useState, useEffect } from 'react';
 import { User, Property, Room } from '../types';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
-import { Command, UsersRound, ConciergeBell, Wallet, Bell, Search, Settings, Sparkles, Wine, Menu, ArrowUpRight, ArrowDownRight, Zap, BedDouble, ChevronRight, Truck, MessageSquare, Terminal as TerminalIcon, Lightbulb, ShieldCheck, Wrench, Calendar, Box, Activity } from 'lucide-react';
+import { Command, UsersRound, ConciergeBell, Wallet, Bell, Search, Settings, Sparkles, Wine, Menu, ArrowUpRight, ArrowDownRight, Zap, BedDouble, ChevronRight, Truck, MessageSquare, Terminal as TerminalIcon, Lightbulb, ShieldCheck, Wrench, Calendar, Box, Activity, Globe } from 'lucide-react';
+import ChannelManager from './channels/ChannelManager';
 import FrontDesk from './pms/FrontDesk';
 import Housekeeping from './pms/Housekeeping';
 import POSDashboard from './pos/POSDashboard';
@@ -35,7 +36,7 @@ const mockData = [
 ];
 
 const OpsApp: React.FC<OpsAppProps> = ({ user, property, rooms }) => {
-  const [activeModule, setActiveModule] = useState<'dashboard' | 'front_desk' | 'housekeeping' | 'pos' | 'finance' | 'hr' | 'procurement' | 'connect' | 'terminal' | 'suggestions' | 'engineering' | 'security' | 'events' | 'spa' | 'transport'>('dashboard');
+  const [activeModule, setActiveModule] = useState<'dashboard' | 'front_desk' | 'housekeeping' | 'pos' | 'finance' | 'hr' | 'procurement' | 'connect' | 'terminal' | 'suggestions' | 'engineering' | 'security' | 'events' | 'spa' | 'transport' | 'channels'>('dashboard');
   const [sidebarExpanded, setSidebarExpanded] = useState(true);
 
   // Initialize System Bots
@@ -59,6 +60,7 @@ const OpsApp: React.FC<OpsAppProps> = ({ user, property, rooms }) => {
       case 'engineering': return <EngineeringHub />;
       case 'security': return <SecurityConsole />;
       case 'events': return <EventManagement />;
+      case 'channels': return <ChannelManager />;
       default: return renderDashboard();
     }
   };
@@ -69,8 +71,8 @@ const OpsApp: React.FC<OpsAppProps> = ({ user, property, rooms }) => {
         <div>
           <h2 className="text-3xl font-light tracking-tight text-zinc-100 mb-2">Morning Briefing</h2>
           <p className="text-zinc-500 text-sm font-medium flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse shadow-[0_0_8px_#06b6d4]"></span>
-            Singularity Core Active • 24 Modules Integrated
+            <span className="w-2 h-2 rounded-full bg-teal-500 animate-pulse shadow-[0_0_8px_#14b8a6]"></span>
+            TravelBook Hotel OS • 24 Modules Integrated
           </p>
         </div>
         <div className="flex gap-2">
@@ -148,7 +150,7 @@ const OpsApp: React.FC<OpsAppProps> = ({ user, property, rooms }) => {
             <div className="p-2 bg-violet-500/10 rounded-lg text-violet-500 border border-violet-500/20">
                 <Sparkles className="w-4 h-4" />
             </div>
-            <h3 className="text-base font-medium text-zinc-200">Singularity AI</h3>
+            <h3 className="text-base font-medium text-zinc-200">TravelBook AI</h3>
           </div>
 
           <div className="flex-1 space-y-4 relative z-10">
@@ -179,10 +181,10 @@ const OpsApp: React.FC<OpsAppProps> = ({ user, property, rooms }) => {
       <aside className={`${sidebarExpanded ? 'w-64' : 'w-20'} h-screen bg-zinc-950 border-r border-zinc-800 flex flex-col transition-all duration-300 z-20`}>
         <div className="h-20 flex items-center justify-between px-6 border-b border-zinc-800/50">
            <div className="flex items-center">
-               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-indigo-700 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-violet-900/20">S</div>
-               {sidebarExpanded && <span className="ml-3 font-light text-lg text-zinc-100 tracking-wide animate-fadeIn">Singularity</span>}
+               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center text-white font-bold text-xs shadow-lg shadow-teal-900/20">TB</div>
+               {sidebarExpanded && <span className="ml-3 font-light text-lg text-zinc-100 tracking-wide animate-fadeIn">TravelBook</span>}
            </div>
-           
+
            {/* Oracle Trigger: Module Config */}
            {sidebarExpanded && (
                <OracleWidget context={{ moduleId: 'Global', fieldId: 'SidebarConfig' }} />
@@ -198,6 +200,7 @@ const OpsApp: React.FC<OpsAppProps> = ({ user, property, rooms }) => {
           <NavItem icon={<BedDouble size={18}/>} label="Housekeeping" expanded={sidebarExpanded} active={activeModule === 'housekeeping'} onClick={() => setActiveModule('housekeeping')} />
           <NavItem icon={<Wine size={18}/>} label="F&B POS" expanded={sidebarExpanded} active={activeModule === 'pos'} onClick={() => setActiveModule('pos')} />
           <NavItem icon={<Calendar size={18}/>} label="Events & Sales" expanded={sidebarExpanded} active={activeModule === 'events'} onClick={() => setActiveModule('events')} />
+          <NavItem icon={<Globe size={18}/>} label="Channels" expanded={sidebarExpanded} active={activeModule === 'channels'} onClick={() => setActiveModule('channels')} teal />
 
           <div className="pt-4 pb-2 px-3 text-[10px] font-bold text-zinc-500 uppercase tracking-widest">{sidebarExpanded ? 'Back Office' : 'BO'}</div>
           <NavItem icon={<Wallet size={18}/>} label="Finance" expanded={sidebarExpanded} active={activeModule === 'finance'} onClick={() => setActiveModule('finance')} />
@@ -213,6 +216,14 @@ const OpsApp: React.FC<OpsAppProps> = ({ user, property, rooms }) => {
           <NavItem icon={<Lightbulb size={18}/>} label="Diagnostics" expanded={sidebarExpanded} active={activeModule === 'suggestions'} onClick={() => setActiveModule('suggestions')} />
         </nav>
 
+        {sidebarExpanded && (
+          <div className="px-4 pb-2">
+            <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-teal-500/5 border border-teal-500/20">
+              <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse flex-shrink-0"></span>
+              <span className="text-[9px] text-teal-400 font-bold tracking-widest uppercase">TravelBook Partner</span>
+            </div>
+          </div>
+        )}
         <div className="p-4 border-t border-zinc-800/50">
            <button onClick={() => setSidebarExpanded(!sidebarExpanded)} className="w-full flex items-center justify-center p-2 text-zinc-500 hover:text-white transition">
               <Menu size={18} />
@@ -278,16 +289,16 @@ const OpsApp: React.FC<OpsAppProps> = ({ user, property, rooms }) => {
   );
 };
 
-const NavItem = ({ icon, label, active = false, expanded = true, onClick }: { icon: React.ReactNode, label: string, active?: boolean, expanded?: boolean, onClick?: () => void }) => (
-  <button 
-    onClick={onClick} 
+const NavItem = ({ icon, label, active = false, expanded = true, onClick, teal = false }: { icon: React.ReactNode, label: string, active?: boolean, expanded?: boolean, onClick?: () => void, teal?: boolean }) => (
+  <button
+    onClick={onClick}
     className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200 group relative ${
-      active 
-      ? 'bg-zinc-800/50 text-violet-400' 
+      active
+      ? teal ? 'bg-teal-500/10 text-teal-400' : 'bg-zinc-800/50 text-violet-400'
       : 'text-zinc-500 hover:bg-zinc-900 hover:text-zinc-300'
     }`}
   >
-    {active && <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-violet-500 rounded-r-full shadow-[0_0_8px_#8b5cf6]"></div>}
+    {active && <div className={`absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r-full ${teal ? 'bg-teal-400 shadow-[0_0_8px_#2dd4bf]' : 'bg-violet-500 shadow-[0_0_8px_#8b5cf6]'}`}></div>}
     <div className={`relative z-10 transition-transform duration-300 ${active ? 'scale-105' : 'group-hover:scale-105'}`}>{icon}</div>
     {expanded && <span className="text-sm font-medium tracking-wide whitespace-nowrap opacity-0 animate-fadeIn" style={{animationFillMode: 'forwards', animationDelay: '50ms'}}>{label}</span>}
   </button>
